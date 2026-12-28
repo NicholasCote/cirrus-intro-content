@@ -1,0 +1,41 @@
+# The namespace the lessons work in, shaped like a CIRRUS one: a quota on the
+# whole namespace, and a LimitRange that supplies requests and limits to any
+# container that forgets them. The numbers are smaller than CIRRUS's; the
+# behaviour -- creations refused with a message naming the quota -- is the same.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: workshop
+---
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  name: workshop-quota
+  namespace: workshop
+spec:
+  hard:
+    requests.cpu: "2"
+    requests.memory: 4Gi
+    limits.cpu: "6"
+    limits.memory: 8Gi
+    pods: "30"
+    persistentvolumeclaims: "5"
+    requests.storage: 20Gi
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: workshop-limits
+  namespace: workshop
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        cpu: 50m
+        memory: 64Mi
+      default:
+        cpu: 500m
+        memory: 512Mi
+      max:
+        cpu: "2"
+        memory: 2Gi
