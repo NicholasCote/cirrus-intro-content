@@ -1,7 +1,7 @@
 # CIRRUS workshop: start here
 
-These pages teach Kubernetes, and then CIRRUS, NCAR's Kubernetes platform. They
-come in two parts:
+These pages teach Kubernetes, and then CIRRUS, NSF NCAR's cloud native Kubernetes 
+platform. They come in two parts:
 
 * **Part 1, Kubernetes in general** (pages 1–4): containers, Kubernetes objects,
   the `kubectl` commands you will use every day, and Helm. Nothing here is
@@ -14,7 +14,7 @@ So there are two places to run them.
 
 | | a CIRRUS workshop session | a GitHub Codespace |
 | --- | --- | --- |
-| the cluster | CIRRUS (`mlc1`), the real platform | a single-node k3s, started with the Codespace |
+| the cluster | CIRRUS | a single-node k3s, started with the Codespace |
 | you need | a UCAR account | a GitHub account |
 | sign-in | Entra ID, device code, about hourly | none |
 | your namespace | `ood-<username>`, inside a Capsule tenant | `workshop`; you are the cluster's admin |
@@ -22,9 +22,7 @@ So there are two places to run them.
 | Part 2 | yes | read it; most commands need CIRRUS |
 
 **For Part 1 it does not matter which you use.** Every command on pages 1–4 runs
-against either cluster unchanged: a Pod is a Pod. Where the answers differ (what
-you are allowed to do, which image the demos run, how a request gets in from
-outside) the page says so, and the difference is itself part of the lesson.
+against any Kubernetes cluster unchanged.
 
 ---
 
@@ -43,12 +41,12 @@ Do these before anything else. Each of the later pages assumes they worked.
 
 * **JupyterLab** — *File → New → Terminal*, or the `+` launcher, then *Terminal*.
 * **VS Code** — *Terminal → New Terminal*, or `Ctrl`+`` ` ``.
+* **Learn** - The terminal is already open on the right
 
 #### 2. Sign in to the cluster
 
 Your first `kubectl` command triggers a sign-in. Run it in the terminal, not in
-a notebook — the prompt has nowhere to appear inside a kernel and will simply
-time out.
+a notebook.
 
 ```bash
 kubectl get pods
@@ -62,13 +60,9 @@ and enter the code XXXXXXXXX to authenticate.
 ```
 
 Open that URL in a **new browser tab**, enter the code, and finish the sign-in
-with your normal NCAR credentials. There is no browser inside this container,
-which is why it hands you a code instead of opening one for you.
+with your normal UCAR credentials.
 
-The command then completes. The token is cached for about an hour, so the next
-`kubectl` will not ask again. When it expires you sign in once more — see
-[Troubleshooting](99-troubleshooting.ipynb#i-am-asked-to-sign-in-again) for why
-there is no silent refresh.
+The token is cached for about an hour, so the next `kubectl` will not ask again.
 
 #### 3. Check the session
 
@@ -76,11 +70,8 @@ there is no silent refresh.
 cirrus-check
 ```
 
-Twenty checks: is there a session kubeconfig, is it pointed at the workshop
-cluster and *your* namespace, is your home directory being kept out of harm's
-way, can a token be obtained, does an authorized call come back. Every line
-should say `PASS`. If any say `FAIL`, the message names what to fix — and
-[Troubleshooting](99-troubleshooting.ipynb) covers the ones that come up.
+Every line should say `PASS`. If any say `FAIL`, the message names what to fix — and
+[Troubleshooting](99-troubleshooting.ipynb) covers the ones that come up the most.
 
 ---
 

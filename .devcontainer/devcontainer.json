@@ -8,7 +8,9 @@
 // pages are written against the real platform.
 {
   "name": "CIRRUS intro: local k3s",
-  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  // The Python devcontainer image, minus its broken Yarn apt source: see
+  // Dockerfile.
+  "build": { "dockerfile": "Dockerfile" },
 
   "features": {
     // k3d runs k3s inside Docker, so the container needs its own daemon.
