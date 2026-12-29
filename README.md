@@ -28,6 +28,9 @@ against any Kubernetes cluster unchanged.
 
 ## Running in a CIRRUS workshop session
 
+<details>
+  <summary>Click to expand</summary>
+
 You are inside a container running on a Kubernetes cluster, with a terminal, an
 editor, and the tools to talk to that cluster as *yourself*. Nothing here is a
 simulation: the commands on these pages act on a real cluster, in a namespace
@@ -73,23 +76,27 @@ cirrus-check
 Every line should say `PASS`. If any say `FAIL`, the message names what to fix — and
 [Troubleshooting](99-troubleshooting.ipynb) covers the ones that come up the most.
 
+</details>
+
 ---
 
 ## Running in a GitHub Codespace
+
+<details>
+  <summary>Click to expand</summary>
 
 This repository has a dev container that brings up a Kubernetes cluster for you,
 so Part 1 can be done with nothing but a browser and a GitHub account.
 
 1. On the repository's GitHub page: **Code → Codespaces → Create codespace on
-   main**. (Or, with Docker and VS Code on your own machine, open the folder and
-   choose **Reopen in Container**: it is the same dev container.)
+   main**.
 2. Wait for it to finish setting up. The first start installs the tools and
    creates the cluster, which takes a few minutes; later starts only wake the
    cluster up. The *Creating Codespace* log shows `==> ready` when it is done.
 3. In a terminal:
 
    ```bash
-   kubectl get nodes          # one node, Ready
+   kubectl get nodes            # one node, Ready
    kubectl config get-contexts  # k3d-workshop, namespace workshop
    ```
 
@@ -122,26 +129,26 @@ k3d cluster delete workshop && bash .devcontainer/start-cluster.sh   # start ove
 
 Files the lessons write go in `work/` in the repository, which git ignores.
 
+</details>
+
 ---
 
-## The pages
+## The content
 
-Eighteen notebooks, in two parts, in the order the work actually happens. They
-are yours to run and scribble in: in a CIRRUS session, once you have run one it
-is kept across sessions rather than replaced from the image.
+Eighteen notebooks, in two parts. They are yours to run and take notes in.
 
 | | lesson | what it covers |
 | --- | --- | --- |
-| 0 | [Introduction](00-introduction.ipynb) | Why the platform looks the way it does: from your own server, to VMs, to containers, to Kubernetes, and why the code lives in git. No commands, and the place to start if Kubernetes is new to you |
+| 0 | [Introduction](00-introduction.ipynb) | What is CIRRUS and why is it useful? This is the place to start if Kubernetes is new to you. The section explains servers, virtual machines (VMs), containers, Kubernetes, and code version control via git.  |
 
 ### Part 1 — Kubernetes in general: any cluster, CIRRUS or the Codespace
 
 | | lesson | what it covers |
 | --- | --- | --- |
-| 1 | [Containers](01-containers.ipynb) | What a container actually is, seen from inside one; images and layers; how to build one; registries, tags and digests |
-| 2 | [Kubernetes](02-kubernetes.ipynb) | The control loop, the kubeconfig and namespaces; Pods, Deployments, Services, Ingresses, PVCs, labels, ConfigMaps and Secrets — written and applied by hand |
-| 3 | [Working with kubectl](03-kubectl.ipynb) | `get`, `describe`, `events`, `explain`, `logs`, `exec`, `port-forward` and debug pods — then six failures caused on purpose, and how to name each one |
-| 4 | [Helm](04-helm.ipynb) | Packaging those manifests into something installable, configurable and reviewable |
+| 1 | [Containers](01-containers.ipynb) | What a container actually is, seen from inside one; images and layers; how to build one; registries, tags and digests. |
+| 2 | [Kubernetes](02-kubernetes.ipynb) | The control loop, the kubeconfig and namespaces. This section covers different Kubernetes Objects like Pods, Deployments, Services, Ingresses, PVCs, labels, ConfigMaps and Secrets by writing and applying them by hand. |
+| 3 | [Working with kubectl](03-kubectl.ipynb) | `get`, `describe`, `events`, `explain`, `logs`, `exec`, `port-forward` and debug pods. |
+| 4 | [Helm](04-helm.ipynb) | Packaging multiple objects into something installable, configurable and reviewable from a single location. |
 
 These build on each other: the application you deploy by hand on page 2 is the
 one you package on page 4. If Kubernetes is new to you, this is the part to
@@ -151,24 +158,23 @@ spend time on, and the Codespace is a fine place to do it.
 
 | | lesson | what it covers |
 | --- | --- | --- |
-| 5 | [Orientation](05-orientation.ipynb) | What CIRRUS is, the two sites, when to use it instead of Casper or Derecho, how to get access — including `kubectl` from your own machine — and what comes with it |
-| 6 | [Your namespace on CIRRUS](06-cirrus-access.ipynb) | Signing in with Entra ID and `kubelogin`; Capsule tenants and the fence around your namespace; quota; and the CIRRUS shape of an Ingress, a storage class and a secret |
-| 7 | [Harbor](07-harbor.ipynb) | The CIRRUS registry: projects, the CLI secret, robot accounts for CI, CVE scans and SBOMs |
-| 8 | [Argo CD](08-argocd.ipynb) | GitOps: the cluster pulling its own desired state from a repository, how an application gets onboarded here, and optional progressive releases with Argo Rollouts |
+| 5 | [Orientation](05-orientation.ipynb) | What CIRRUS is, the clusters at two sites, when to use it instead of Casper or Derecho, how to get access, and what comes with it. |
+| 6 | [Your namespace on CIRRUS](06-cirrus-access.ipynb) | Signing in with UCAR credentials and `kubelogin`: Capsule tenants, the fence around your namespace, quotas, and the CIRRUS shape of an Ingress, storage classes and secrets |
+| 7 | [Harbor](07-harbor.ipynb) | The CIRRUS container registry: projects, the CLI secret, robot accounts for CI, CVE scans and SBOMs |
+| 8 | [Argo CD](08-argocd.ipynb) | Continuous Delivery: the cluster pulling its own desired state from a git repository (GitOps), how an application gets onboarded here, and optional progressive releases with Argo Rollouts |
 | 9 | [Secret Manager](09-secrets.ipynb) | OpenBao: where credentials live, and how they reach a pod without ever touching git |
-| 10 | [Storage](10-storage.ipynb) | PVCs and storage classes, a PostgreSQL database with CloudNativePG, GLADE, and the on-site S3 |
-| 11 | [Automation](11-github-actions.ipynb) | GitHub Actions runners on cluster hardware, building images without a Docker daemon, CI security — and Argo Workflows for scheduled data pipelines |
+| 10 | [Storage](10-storage.ipynb) | PVCs and storage classes, a PostgreSQL database with CloudNativePG, GLADE, and S3 |
+| 11 | [Automation](11-github-actions.ipynb) | GitHub Actions runners on cluster hardware, building images without a Docker daemon, CI security, and Argo Workflows for scheduled data pipelines |
 | 12 | [Observability](12-observability.ipynb) | Finding your logs and metrics in Grafana, and alerting on your own application |
 
-Pages 5 to 8 take the chart from Part 1 onto CIRRUS: who you are there, where
-the image lives, and how git deploys it. Pages 9 to 12 carry on with the same
+Pages 5 to 8 take everything from Part 1 and put them onto CIRRUS. Pages 9 to 12 carry on with the same
 application, each adding the next thing a real service needs: credentials,
-storage, automated builds, and monitoring. They are mostly prose, with few cells
+storage, automated builds, and monitoring. They are mostly plain writing, with few cells
 to run, because the work is a web UI, a ticket, or a manifest you commit rather
 than a command you type. Each still makes sense on its own when you come back to
 it later.
 
-### Then — the CIRRUS services you pick from
+### Additional CIRRUS services
 
 | | lesson | what it covers |
 | --- | --- | --- |
@@ -293,9 +299,9 @@ cirrus-intro 2        # read lesson 2 in the pager
 
 ## Going further
 
-These pages are an introduction: enough of each idea to use it, and enough
+These pages are an introduction. They are designed to provide enough of each idea to use it, and enough
 vocabulary to read the real documentation. When you want a full hands-on
-workshop on one of them, these are the CIRRUS ones, and they fit together:
+workshop, there are repositories and recordings of previous CIRRUS ones:
 
 | workshop | what it adds |
 | --- | --- |
@@ -306,20 +312,14 @@ workshop on one of them, these are the CIRRUS ones, and they fit together:
 Each runs in a GitHub Codespace with its own cluster, so you can work through
 them without needing CIRRUS access.
 
-And one repository that is not a workshop but is the thing you will actually copy
-from: **[NCAR/cirrus-examples](https://github.com/NCAR/cirrus-examples)** — the
-platform's own Helm charts for a web application, a service, Ceph and NFS
-volumes, PostgreSQL, Dask, OpenBao secrets and Prometheus alerts. Every page from
-9 onwards points at one of them.
+There are also examples of Helm charts for specific workloads on CIRRUS and they can be found at: **[NCAR/cirrus-examples](https://github.com/NCAR/cirrus-examples)**
 
 ---
 
 ## Getting help
 
-* `cirrus-check` first, always. It turns "Kubernetes is broken" into a line
-  naming what is wrong.
-* [Troubleshooting](99-troubleshooting.ipynb) for the specific failures this
-  environment produces.
+* Running `cirrus-check` first will provide the exact issue.
+* [Troubleshooting](99-troubleshooting.ipynb) for the specific failure.
 * NCAR HPC documentation:
   <https://ncar-hpc-docs.readthedocs.io/en/latest/compute-systems/cirrus/>
 * The CIRRUS site — status, applications, architecture, and the request forms:
