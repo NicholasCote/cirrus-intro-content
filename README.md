@@ -137,6 +137,9 @@ Files the lessons write go in `work/` in the repository, which git ignores.
 
 Eighteen notebooks, in two parts. They are yours to run and take notes in.
 
+<details>
+  <summary>Click to expand</summary>
+
 | | lesson | what it covers |
 | --- | --- | --- |
 | 0 | [Introduction](00-introduction.ipynb) | What is CIRRUS and why is it useful? This is the place to start if Kubernetes is new to you. The section explains servers, virtual machines (VMs), containers, Kubernetes, and code version control via git.  |
@@ -178,20 +181,21 @@ it later.
 
 | | lesson | what it covers |
 | --- | --- | --- |
-| 13 | [Specialized workloads](13-workloads.ipynb) | A one-screen map of pages 14 to 17: which one fits your work |
 | 14 | [Jupyter](14-jupyter.ipynb) | JupyterHub, GPUs, your own environments, Dask, and public Binder |
 | 15 | [Functions](15-functions.ipynb) | Fission: a function at a URL with no chart, and the same thing under GitOps |
 | 16 | [MPI](16-mpi.ipynb) | The MPI Operator, and when Derecho is the better answer |
 | 17 | [LLM services](17-llm.ipynb) | The local LLM: chat, editors and coding agents, and using them safely |
 | — | [Troubleshooting](99-troubleshooting.ipynb) | The failures people actually hit here |
 
-Pages 13 to 17 are for work that is not a web service. They do not depend on
-each other: page 13 says which one you need, and you can read just that one.
+Pages 14 to 17 are for work that is not a web service. They do not depend on
+each other, so read just the one that fits your work.
 Troubleshooting is a lookup table.
 
 Most pages from 1 to 12 end with **Where that leaves the workload**: what the
 application can do now, what it still cannot, and which page fixes that. Read
 those endings in a row and you have the whole workshop in miniature.
+
+</details>
 
 ### Running them
 
@@ -221,9 +225,9 @@ container is rebuilt from `.devcontainer/` when it is rebuilt.
 
 | path | what it is | survives the session? |
 | --- | --- | --- |
-| `~/cirrus-intro/` | your working directory — the editor opens here | **yes**, it is on your GLADE home |
-| `~/cirrus-intro/README.md` | this page | replaced from the image every launch |
-| `~/cirrus-intro/` | the lessons | notebooks you have run are kept; untouched ones refresh every launch |
+| `~/cirrus-intro/` | your working directory, on your GLADE home — the editor opens here | **yes** |
+| `~/cirrus-intro/README.md` | this page | no, replaced from the image every launch |
+| `~/cirrus-intro/*.ipynb` | the lessons | once you run one, **yes**; untouched ones refresh every launch |
 | `/tmp/cirrus/` | caches, tokens, editor state | no, it is the pod's own disk |
 | `/opt/cirrus/` | the read-only bits the image ships | it is the image |
 
@@ -234,8 +238,7 @@ replaced from the image at every launch — that is how you get corrections with
 re-copying anything — so it is read-only, and your editor will refuse to save
 over it rather than let you lose an edit. The lessons are the exception: once you
 have run a notebook it is yours, and it is kept across launches instead of being
-replaced. Any *other* file you leave in `cirrus-intro/` is gone next session.
-Everything else in `~/cirrus-intro/` is yours and persists.
+replaced. Every other file in `~/cirrus-intro/` is yours and persists.
 
 **Your home directory is shared with Casper and Derecho.** This session
 deliberately writes almost nothing to it: caches, Python packages and editor
